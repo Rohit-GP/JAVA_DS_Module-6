@@ -1,4 +1,4 @@
-# Ex4 You are given a Java program that performs matrix addition. If Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension, what will be the nature (even/odd/mixed) of the resulting matrix?
+# EX3 Write a program to count the number of digits in an integer.
 
 ### Developed by
 **Name:** Rohit GP
@@ -6,15 +6,15 @@
 **Register Number:** 212224220082
 
 ## AIM:
-To write a Java function to evaluate whether Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension, and to find the nature of the resultant matrix after addition.
+To write a Java program to count the number of digits in an integer using recursion.
 
 ## Algorithm
 1. Start the program.  
-2. Read the dimensions of the matrices.  
-3. Read elements of Matrix A (odd numbers) and Matrix B (even numbers).  
-4. Perform matrix addition and store the result in Matrix C.  
-5. Check whether all elements in Matrix C are even, odd, or mixed.  
-6. Display the resulting matrix and its nature.  
+2. Read an integer from the user.  
+3. Define a recursive function `countDigits()` that counts digits by dividing the number by 10 each time.  
+4. Base condition: if the number is 0, return 0.  
+5. Recursive step: return 1 + countDigits(number / 10).  
+6. Display the total count of digits.  
 7. Stop the program.  
 
 ## Program:
@@ -22,60 +22,28 @@ To write a Java function to evaluate whether Matrix A has all odd numbers and Ma
 
 import java.util.Scanner;
 
-public class MatrixNature {
+public class CountDigitsRecursive {
+    static int countDigits(int n) {
+        if (n == 0)
+            return 0;
+        return 1 + countDigits(n / 10);
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter number of rows: ");
-        int rows = sc.nextInt();
-        System.out.print("Enter number of columns: ");
-        int cols = sc.nextInt();
-
-        int[][] A = new int[rows][cols];
-        int[][] B = new int[rows][cols];
-        int[][] C = new int[rows][cols];
-
-        System.out.println("Enter elements of Matrix A (odd numbers):");
-        for (int i = 0; i < rows; i++)
-            for (int j = 0; j < cols; j++)
-                A[i][j] = sc.nextInt();
-
-        System.out.println("Enter elements of Matrix B (even numbers):");
-        for (int i = 0; i < rows; i++)
-            for (int j = 0; j < cols; j++)
-                B[i][j] = sc.nextInt();
-
-        System.out.println("Resultant Matrix (A + B):");
-        String nature = "";
-        boolean allEven = true, allOdd = true;
-
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                C[i][j] = A[i][j] + B[i][j];
-                System.out.print(C[i][j] + " ");
-                if (C[i][j] % 2 == 0)
-                    allOdd = false;
-                else
-                    allEven = false;
-            }
-            System.out.println();
-        }
-
-        if (allEven)
-            nature = "Even";
-        else if (allOdd)
-            nature = "Odd";
+        System.out.print("Enter an integer: ");
+        int n = sc.nextInt();
+        if (n == 0)
+            System.out.println("Number of digits: 1");
         else
-            nature = "Mixed";
-
-        System.out.println("Nature of resultant matrix: " + nature);
+            System.out.println("Number of digits: " + countDigits(Math.abs(n)));
         sc.close();
     }
 }
 ```
 ## OUTPUT
 
-<img width="953" height="396" alt="511956553-751435fe-1570-4a8a-90fa-1660085022a0" src="https://github.com/user-attachments/assets/0e6b1cf4-6ead-4298-bd9e-22f8e57ad391" />
-
+<img width="948" height="88" alt="511955138-ad1bdb8c-1d0f-45a6-885f-fe60fd96e5d3" src="https://github.com/user-attachments/assets/124a62fa-7d35-45e4-bdee-016bce2fcde6" />
 
 ## RESULT
-Thus, the Java program to evaluate whether Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension and find the nature of the resultant matrix is implemented successfully.
+Thus, the Java program to count the number of digits in an integer is implemented successfully.
